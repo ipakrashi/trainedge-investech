@@ -49,11 +49,11 @@ const Navbar = () => {
 
 	const navClass = ({ isActive }) =>
 		isActive
-			? 'text-blue-600 dark:text-blue-400 font-semibold block py-2 md:py-0'
-			: 'text-gray-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors block py-2 md:py-0'
+			? 'text-blue-600 dark:text-blue-400 font-semibold block py-2 md:py-0 whitespace-nowrap'
+			: 'text-gray-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors block py-2 md:py-0 whitespace-nowrap'
 
 	// Shared styling for the Role Badge (Desktop & Mobile)
-	const roleBadgeClass = `font-semibold px-3 py-1 rounded-2xl border text-sm ${
+	const roleBadgeClass = `font-semibold px-2.5 py-0.5 xl:px-3 xl:py-1 rounded-2xl border text-xs xl:text-sm ${
 		isAdmin
 			? 'text-purple-700 bg-purple-50 border-purple-200 dark:text-purple-300 dark:bg-purple-950/50 dark:border-purple-800/60'
 			: isSales
@@ -94,22 +94,22 @@ const Navbar = () => {
 
 	return (
 		<nav className='bg-white dark:bg-slate-900 shadow-sm border-b border-gray-200 dark:border-slate-800 w-full sticky top-0 z-50 transition-colors duration-200'>
-			<div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-				<div className='flex items-center justify-between h-16'>
+			<div className='max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8'>
+				<div className='flex items-center justify-between gap-6 xl:gap-8 h-16'>
 					{/* Left Section: Brand Logo & User Welcome Message */}
-					<div className='flex items-center space-x-6'>
+					<div className='flex items-center space-x-4 xl:space-x-6 shrink-0'>
 						<Link
 							to='/'
-							className='text-lg font-bold text-blue-700 dark:text-blue-400 tracking-tight flex items-center'
+							className='text-lg font-bold text-blue-700 dark:text-blue-400 tracking-tight flex items-center shrink-0'
 						>
 							<img
 								src={'/Logo_final-NOBG.png'}
 								alt='Logo'
-								className='w-15'
+								className='w-14 xl:w-15'
 							/>
 						</Link>
-						<div className='hidden lg:flex items-center text-gray-600 dark:text-slate-300 border-l border-gray-200 dark:border-slate-700 pl-6'>
-							<FiUser className='text-xl mr-2 text-gray-700 dark:text-slate-300' />
+						<div className='hidden lg:flex items-center text-gray-600 dark:text-slate-300 border-l border-gray-200 dark:border-slate-700 pl-4 xl:pl-6 shrink-0'>
+							<FiUser className='text-lg xl:text-xl mr-2 text-gray-700 dark:text-slate-300 shrink-0' />
 							<span className='whitespace-nowrap'>
 								<span className={roleBadgeClass}>
 									Welcome, {displayName}
@@ -119,8 +119,8 @@ const Navbar = () => {
 					</div>
 
 					{/* Right Section: Navigation Links, Admin Megamenu & Logout */}
-					<div className='hidden md:flex items-center space-x-6'>
-						<div className='flex space-x-6 items-center text-sm font-medium'>
+					<div className='hidden md:flex items-center space-x-3.5 xl:space-x-6'>
+						<div className='flex space-x-3.5 xl:space-x-6 items-center text-[13px] xl:text-sm font-medium'>
 							<NavLink to='/' className={navClass}>
 								Dashboard
 							</NavLink>
@@ -139,7 +139,7 @@ const Navbar = () => {
 												isActive
 													? 'text-blue-600 dark:text-blue-400 font-semibold'
 													: 'text-gray-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors'
-											} hidden lg:block py-2 md:py-0`
+											} hidden lg:block py-2 md:py-0 whitespace-nowrap`
 										}
 									>
 										Pipeline
@@ -177,10 +177,10 @@ const Navbar = () => {
 
 						{/* Admin / Accounts Dropdown Trigger */}
 						{(isAdmin || isAccounts) && (
-							<div className='relative'>
+							<div className='relative shrink-0'>
 								<button
 									onClick={() => setIsAdminOpen(!isAdminOpen)}
-									className='flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 focus:outline-none'
+									className='flex items-center gap-1 px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium text-gray-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 focus:outline-none whitespace-nowrap'
 								>
 									<FiSettings className='text-gray-500 dark:text-slate-400' />
 									{isAdmin ? 'Admin' : 'Finance'}
@@ -343,7 +343,7 @@ const Navbar = () => {
 									? 'Switch to Light Mode'
 									: 'Switch to Dark Mode'
 							}
-							className='p-2 rounded-lg text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors focus:outline-none'
+							className='p-2 rounded-lg text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors focus:outline-none shrink-0'
 						>
 							{theme === 'dark' ? (
 								<FiSun className='text-lg text-amber-400' />
@@ -353,8 +353,14 @@ const Navbar = () => {
 						</button>
 
 						{/* Insert Desktop Backup Button Here */}
-						{isAdmin && <BackupButton />}
-						<LogoutButton />
+						{isAdmin && (
+							<div className='shrink-0'>
+								<BackupButton />
+							</div>
+						)}
+						<div className='shrink-0'>
+							<LogoutButton />
+						</div>
 					</div>
 
 					{/* Mobile Menu Toggle & Theme Buttons */}
