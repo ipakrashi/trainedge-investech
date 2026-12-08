@@ -251,15 +251,15 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 	if (!isOpen) return null
 
 	return (
-		<div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 sm:p-6'>
-			<div className='bg-white rounded-xl shadow-xl w-full max-w-2xl flex flex-col max-h-full overflow-hidden'>
-				<div className='px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50 shrink-0'>
-					<h2 className='text-xl font-bold text-gray-800'>
+		<div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 dark:bg-black/70 backdrop-blur-sm p-4 sm:p-6'>
+			<div className='bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-transparent dark:border-slate-800 w-full max-w-2xl flex flex-col max-h-full overflow-hidden'>
+				<div className='px-6 py-4 border-b border-gray-100 dark:border-slate-800 flex justify-between items-center bg-gray-50 dark:bg-slate-800/60 shrink-0'>
+					<h2 className='text-xl font-bold text-gray-800 dark:text-slate-100'>
 						{initialData ? 'Edit Lead' : 'Add New Lead'}
 					</h2>
 					<button
 						onClick={onClose}
-						className='text-gray-400 hover:text-gray-600 text-2xl leading-none'
+						className='text-gray-400 dark:text-slate-400 hover:text-gray-600 dark:hover:text-slate-200 text-2xl leading-none'
 					>
 						&times;
 					</button>
@@ -272,7 +272,7 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 					<div className='p-6 overflow-y-auto flex-1'>
 						<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
 							<div>
-								<label className='block text-sm font-medium text-gray-700 mb-1'>
+								<label className='block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1'>
 									Full Name *
 								</label>
 								<input
@@ -281,11 +281,11 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 									name='fullName'
 									value={formData.fullName}
 									onChange={handleChange}
-									className='w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 focus:border-blue-500 outline-none'
+									className='w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 focus:ring-blue-500 focus:border-blue-500 outline-none'
 								/>
 							</div>
 							<div>
-								<label className='block text-sm font-medium text-gray-700 mb-1'>
+								<label className='block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1'>
 									Phone Number *
 								</label>
 								<input
@@ -294,11 +294,11 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 									name='phone'
 									value={formData.phone}
 									onChange={handleChange}
-									className='w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 focus:border-blue-500 outline-none'
+									className='w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 focus:ring-blue-500 focus:border-blue-500 outline-none'
 								/>
 							</div>
 							<div>
-								<label className='block text-sm font-medium text-gray-700 mb-1'>
+								<label className='block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1'>
 									Email
 								</label>
 								<input
@@ -306,11 +306,11 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 									name='email'
 									value={formData.email}
 									onChange={handleChange}
-									className='w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 focus:border-blue-500 outline-none'
+									className='w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 focus:ring-blue-500 focus:border-blue-500 outline-none'
 								/>
 							</div>
 							<div>
-								<label className='block text-sm font-medium text-gray-700 mb-1'>
+								<label className='block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1'>
 									City
 								</label>
 								<input
@@ -318,18 +318,18 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 									name='city'
 									value={formData.city}
 									onChange={handleChange}
-									className='w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 focus:border-blue-500 outline-none'
+									className='w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 focus:ring-blue-500 focus:border-blue-500 outline-none'
 								/>
 							</div>
 							<div>
-								<label className='block text-sm font-medium text-gray-700 mb-1'>
+								<label className='block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1'>
 									Source
 								</label>
 								<select
 									name='source'
 									value={formData.source}
 									onChange={handleChange}
-									className='w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 bg-white outline-none'
+									className='w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 outline-none'
 								>
 									{availableSources.map((s) => (
 										<option key={s._id} value={s.name}>
@@ -345,12 +345,12 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 									className='relative animate-fade-in-up'
 									ref={partnerDropdownRef}
 								>
-									<label className='block text-sm font-medium text-green-700 mb-1'>
+									<label className='block text-sm font-medium text-green-700 dark:text-green-400 mb-1'>
 										Select Channel Partner *
 									</label>
 									<div className='relative'>
 										<div className='absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none'>
-											<FiSearch className='text-gray-400' />
+											<FiSearch className='text-gray-400 dark:text-slate-500' />
 										</div>
 										<input
 											type='text'
@@ -372,13 +372,13 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 											onClick={() =>
 												setIsPartnerDropdownOpen(true)
 											}
-											className='w-full border border-green-300 rounded-lg pl-9 pr-3 py-2 text-sm focus:ring-green-500 focus:border-green-500 outline-none bg-green-50/30'
+											className='w-full border border-green-300 dark:border-green-700/70 rounded-lg pl-9 pr-3 py-2 text-sm focus:ring-green-500 focus:border-green-500 outline-none bg-green-50/30 dark:bg-green-950/30 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500'
 										/>
 									</div>
 									{isPartnerDropdownOpen && (
-										<div className='absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-48 overflow-y-auto'>
+										<div className='absolute z-10 w-full mt-1 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-lg max-h-48 overflow-y-auto'>
 											{filteredPartners.length === 0 ? (
-												<div className='px-4 py-3 text-sm text-gray-500 text-center'>
+												<div className='px-4 py-3 text-sm text-gray-500 dark:text-slate-400 text-center'>
 													No partners found
 												</div>
 											) : (
@@ -392,15 +392,15 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 																		p,
 																	)
 																}
-																className='px-4 py-2 hover:bg-green-50 cursor-pointer flex justify-between items-center group'
+																className='px-4 py-2 hover:bg-green-50 dark:hover:bg-green-950/50 cursor-pointer flex justify-between items-center group'
 															>
 																<div>
-																	<span className='block text-sm font-medium text-gray-900'>
+																	<span className='block text-sm font-medium text-gray-900 dark:text-slate-100'>
 																		{
 																			p.partnerName
 																		}
 																	</span>
-																	<span className='block text-xs text-gray-500'>
+																	<span className='block text-xs text-gray-500 dark:text-slate-400'>
 																		Code:{' '}
 																		{
 																			p.uniqueCode
@@ -409,7 +409,7 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 																</div>
 																{formData.channelPartner ===
 																	p._id && (
-																	<FiCheck className='text-green-600' />
+																	<FiCheck className='text-green-600 dark:text-green-400' />
 																)}
 															</li>
 														),
@@ -422,14 +422,14 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 							)}
 
 							<div>
-								<label className='block text-sm font-medium text-gray-700 mb-1'>
+								<label className='block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1'>
 									Status
 								</label>
 								<select
 									name='status'
 									value={formData.status}
 									onChange={handleChange}
-									className='w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 bg-white outline-none'
+									className='w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 outline-none'
 								>
 									{availableStatuses.map((s) => (
 										<option key={s._id} value={s.name}>
@@ -441,13 +441,13 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 
 							{/* CONDITIONAL DEMO BLOCK */}
 							{formData.status === 'DEMO_SCHEDULED' && (
-								<div className='md:col-span-2 bg-purple-50 p-4 rounded-xl border border-purple-100 animate-fade-in-up mt-2'>
-									<h3 className='text-sm font-bold text-purple-900 mb-3 flex items-center gap-2'>
+								<div className='md:col-span-2 bg-purple-50 dark:bg-purple-950/30 p-4 rounded-xl border border-purple-100 dark:border-purple-800/60 animate-fade-in-up mt-2'>
+									<h3 className='text-sm font-bold text-purple-900 dark:text-purple-300 mb-3 flex items-center gap-2'>
 										<FiMonitor /> Setup Demo Session
 									</h3>
 									<div className='grid grid-cols-1 md:grid-cols-2 gap-4 mb-3'>
 										<div>
-											<label className='block text-xs font-semibold text-purple-800 mb-1'>
+											<label className='block text-xs font-semibold text-purple-800 dark:text-purple-300 mb-1'>
 												Select Topic
 											</label>
 											<select
@@ -457,7 +457,7 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 														e.target.value,
 													)
 												}
-												className='w-full border border-purple-200 rounded-lg px-3 py-2 text-sm outline-none'
+												className='w-full border border-purple-200 dark:border-purple-800/60 rounded-lg px-3 py-2 text-sm bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 outline-none'
 											>
 												{demoMasters.map((d) => (
 													<option
@@ -471,7 +471,7 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 											</select>
 										</div>
 										<div>
-											<label className='block text-xs font-semibold text-purple-800 mb-1'>
+											<label className='block text-xs font-semibold text-purple-800 dark:text-purple-300 mb-1'>
 												Date & Time *
 											</label>
 											<input
@@ -481,13 +481,13 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 												onChange={(e) =>
 													setDemoDate(e.target.value)
 												}
-												className='w-full border border-purple-200 rounded-lg px-3 py-2 text-sm outline-none'
+												className='w-full border border-purple-200 dark:border-purple-800/60 rounded-lg px-3 py-2 text-sm bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 dark:[color-scheme:dark] outline-none'
 											/>
 										</div>
 									</div>
 									<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
 										<div>
-											<label className='block text-xs font-semibold text-purple-800 mb-1'>
+											<label className='block text-xs font-semibold text-purple-800 dark:text-purple-300 mb-1'>
 												Assign To
 											</label>
 											<select
@@ -497,7 +497,7 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 														e.target.value,
 													)
 												}
-												className='w-full border border-purple-200 rounded-lg px-3 py-2 text-sm outline-none bg-white'
+												className='w-full border border-purple-200 dark:border-purple-800/60 rounded-lg px-3 py-2 text-sm outline-none bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100'
 											>
 												{availableUsers.map((u) => (
 													<option
@@ -511,7 +511,7 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 											</select>
 										</div>
 										<div>
-											<label className='block text-xs font-semibold text-purple-800 mb-1'>
+											<label className='block text-xs font-semibold text-purple-800 dark:text-purple-300 mb-1'>
 												Demo Notes (Optional)
 											</label>
 											<input
@@ -523,7 +523,7 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 														e.target.value,
 													)
 												}
-												className='w-full border border-purple-200 rounded-lg px-3 py-2 text-sm outline-none'
+												className='w-full border border-purple-200 dark:border-purple-800/60 rounded-lg px-3 py-2 text-sm bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 outline-none'
 											/>
 										</div>
 									</div>
@@ -532,7 +532,7 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 
 							{formData.status === 'LOST' && (
 								<div className='md:col-span-2 mt-2'>
-									<label className='block text-sm font-medium text-red-700 mb-1'>
+									<label className='block text-sm font-medium text-red-700 dark:text-red-400 mb-1'>
 										Reason for Loss *
 									</label>
 									<input
@@ -542,20 +542,20 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 										value={formData.lostReason}
 										onChange={handleChange}
 										placeholder='Briefly explain why this lead was lost'
-										className='w-full border border-red-300 rounded-lg px-3 py-2 text-sm bg-red-50 outline-none'
+										className='w-full border border-red-300 dark:border-red-800/60 rounded-lg px-3 py-2 text-sm bg-red-50 dark:bg-red-950/30 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 outline-none'
 									/>
 								</div>
 							)}
 
 							<div>
-								<label className='block text-sm font-medium text-gray-700 mb-1'>
+								<label className='block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1'>
 									Experience Level
 								</label>
 								<select
 									name='experienceLevel'
 									value={formData.experienceLevel}
 									onChange={handleChange}
-									className='w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 bg-white outline-none'
+									className='w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 outline-none'
 								>
 									{availableExperiences.map((e) => (
 										<option key={e._id} value={e.name}>
@@ -566,14 +566,14 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 							</div>
 							{isAdmin && (
 								<div>
-									<label className='block text-sm font-medium text-gray-700 mb-1'>
+									<label className='block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1'>
 										Assign Lead To
 									</label>
 									<select
 										name='assignedTo'
 										value={formData.assignedTo}
 										onChange={handleChange}
-										className='w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 bg-white outline-none'
+										className='w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 outline-none'
 									>
 										<option value={currentUser?._id || ''}>
 											Assign to Me (Default)
@@ -587,7 +587,7 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 								</div>
 							)}
 							<div>
-								<label className='block text-sm font-medium text-gray-700 mb-1'>
+								<label className='block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1'>
 									Next Follow-Up Date
 								</label>
 								<input
@@ -595,11 +595,11 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 									name='nextFollowUpDate'
 									value={formData.nextFollowUpDate || ''}
 									onChange={handleChange}
-									className='w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 outline-none'
+									className='w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 dark:[color-scheme:dark] focus:ring-blue-500 outline-none'
 								/>
 							</div>
 							<div>
-								<label className='block text-sm font-medium text-gray-700 mb-1'>
+								<label className='block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1'>
 									Estimated Value (₹)
 								</label>
 								<input
@@ -607,11 +607,11 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 									name='estimatedValue'
 									value={formData.estimatedValue}
 									onChange={handleChange}
-									className='w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 outline-none'
+									className='w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 focus:ring-blue-500 outline-none'
 								/>
 							</div>
 							<div className='md:col-span-2'>
-								<label className='block text-sm font-medium text-gray-700 mb-1'>
+								<label className='block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1'>
 									Interested Courses
 								</label>
 								<select
@@ -619,7 +619,7 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 									name='interestedCourses'
 									value={formData.interestedCourses}
 									onChange={handleChange}
-									className='w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 bg-white outline-none'
+									className='w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-blue-500 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 outline-none'
 									size={3}
 								>
 									{availableCourses.map((course) => (
@@ -631,7 +631,7 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 										</option>
 									))}
 								</select>
-								<p className='text-xs text-gray-400 mt-1'>
+								<p className='text-xs text-gray-400 dark:text-slate-500 mt-1'>
 									Hold Ctrl (Windows) or Cmd (Mac) to select
 									multiple.
 								</p>
@@ -639,11 +639,11 @@ const LeadModal = ({ isOpen, onClose, onSubmit, initialData, currentUser }) => {
 						</div>
 					</div>
 
-					<div className='px-6 py-4 flex justify-end gap-3 border-t border-gray-100 bg-gray-50 shrink-0'>
+					<div className='px-6 py-4 flex justify-end gap-3 border-t border-gray-100 dark:border-slate-800 bg-gray-50 dark:bg-slate-800/60 shrink-0'>
 						<button
 							type='button'
 							onClick={onClose}
-							className='px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50'
+							className='px-4 py-2 text-sm font-medium text-gray-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700'
 						>
 							Cancel
 						</button>

@@ -40,18 +40,18 @@ const ClassFeedback = () => {
 
 	if (status === 'success') {
 		return (
-			<div className='min-h-screen bg-gray-50 flex flex-col items-center justify-center p-4'>
-				<div className='max-w-md w-full bg-white rounded-2xl shadow-xl p-8 text-center border border-gray-100'>
-					<FiCheckCircle className='mx-auto h-16 w-16 text-green-500 mb-6' />
-					<h2 className='text-2xl font-extrabold text-gray-900 mb-2'>
+			<div className='min-h-screen bg-gray-50 dark:bg-slate-950 flex flex-col items-center justify-center p-4 transition-colors duration-200'>
+				<div className='max-w-md w-full bg-white dark:bg-slate-900 rounded-2xl shadow-xl p-8 text-center border border-gray-100 dark:border-slate-800'>
+					<FiCheckCircle className='mx-auto h-16 w-16 text-green-500 dark:text-green-400 mb-6' />
+					<h2 className='text-2xl font-extrabold text-gray-900 dark:text-slate-100 mb-2'>
 						Thank You!
 					</h2>
-					<p className='text-gray-600 mb-8'>
+					<p className='text-gray-600 dark:text-slate-300 mb-8'>
 						Your feedback has been submitted successfully. We
 						appreciate your input as it helps us improve our
 						classes!
 					</p>
-					<div className='text-sm text-gray-400 font-medium'>
+					<div className='text-sm text-gray-400 dark:text-slate-500 font-medium'>
 						You may now close this window.
 					</div>
 				</div>
@@ -60,10 +60,10 @@ const ClassFeedback = () => {
 	}
 
 	return (
-		<div className='min-h-screen bg-gray-50 flex flex-col items-center justify-center p-4 font-sans'>
-			<div className='max-w-md w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100'>
+		<div className='min-h-screen bg-gray-50 dark:bg-slate-950 flex flex-col items-center justify-center p-4 font-sans transition-colors duration-200'>
+			<div className='max-w-md w-full bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden border border-gray-100 dark:border-slate-800'>
 				{/* Branding Header */}
-				<div className='bg-blue-600 px-6 py-8 text-center'>
+				<div className='bg-blue-600 dark:bg-blue-800 px-6 py-8 text-center'>
 					<h1 className='text-2xl font-extrabold text-white tracking-tight'>
 						trainEdge InvesTech
 					</h1>
@@ -73,15 +73,15 @@ const ClassFeedback = () => {
 				</div>
 
 				<div className='p-6 sm:p-8'>
-					<p className='text-center text-gray-600 mb-8 text-sm sm:text-base'>
+					<p className='text-center text-gray-600 dark:text-slate-300 mb-8 text-sm sm:text-base'>
 						How would you rate today's class session? Your feedback
 						is entirely confidential and helps us maintain high
 						standards.
 					</p>
 
 					{status === 'error' && (
-						<div className='mb-6 bg-red-50 text-red-700 p-4 rounded-lg text-sm flex items-start border border-red-100'>
-							<FiAlertCircle className='h-5 w-5 mr-2 flex-shrink-0 mt-0.5' />
+						<div className='mb-6 bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 p-4 rounded-lg text-sm flex items-start border border-red-100 dark:border-red-800/60'>
+							<FiAlertCircle className='h-5 w-5 mr-2 flex-shrink-0 mt-0.5 text-red-500 dark:text-red-400' />
 							<span>{errorMessage}</span>
 						</div>
 					)}
@@ -102,7 +102,7 @@ const ClassFeedback = () => {
 										className={`h-10 w-10 sm:h-12 sm:w-12 transition-colors ${
 											star <= (hoverRating || rating)
 												? 'text-amber-400 fill-amber-400'
-												: 'text-gray-200'
+												: 'text-gray-200 dark:text-slate-600'
 										}`}
 									/>
 								</button>
@@ -111,7 +111,7 @@ const ClassFeedback = () => {
 
 						{/* Comments Textarea */}
 						<div>
-							<label className='block text-sm font-semibold text-gray-700 mb-2'>
+							<label className='block text-sm font-semibold text-gray-700 dark:text-slate-300 mb-2'>
 								Additional Comments (Optional)
 							</label>
 							<textarea
@@ -119,7 +119,7 @@ const ClassFeedback = () => {
 								value={comments}
 								onChange={(e) => setComments(e.target.value)}
 								placeholder='What did you like? What could be improved?'
-								className='w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow resize-none text-sm'
+								className='w-full border border-gray-300 dark:border-slate-700 rounded-xl px-4 py-3 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow resize-none text-sm'
 							/>
 						</div>
 

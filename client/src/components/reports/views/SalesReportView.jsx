@@ -6,43 +6,43 @@ import SourceBreakdown from '../SourceBreakdown'
 import RepPerformanceTable from '../RepPerformanceTable'
 
 const SalesReportView = ({ salesReportData }) => {
-    return (
-        <>
-            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8'>
-                <StatCard
-                    title='Total Closed Won'
-                    value={salesReportData.metrics.wonRevenue}
-                    icon={FiDollarSign}
-                    colorClass='bg-green-50 text-green-600'
-                />
-                <StatCard
-                    title='Opportunity Win Rate'
-                    value={salesReportData.metrics.winRate}
-                    icon={FiTarget}
-                    colorClass='bg-blue-50 text-blue-600'
-                />
-                <StatCard
-                    title='Average Deal Size'
-                    value={salesReportData.metrics.avgDealSize}
-                    icon={FiAward}
-                    colorClass='bg-purple-50 text-purple-600'
-                />
-                <StatCard
-                    title='Sales Cycle (Days)'
-                    value={salesReportData.metrics.avgCycleDays}
-                    icon={FiTrendingUp}
-                    colorClass='bg-orange-50 text-orange-600'
-                />
-            </div>
+	return (
+		<>
+			<div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8'>
+				<StatCard
+					title='Total Closed Won'
+					value={salesReportData.metrics.wonRevenue}
+					icon={FiDollarSign}
+					colorClass='bg-green-50 text-green-600 dark:bg-green-950/60 dark:text-green-400'
+				/>
+				<StatCard
+					title='Opportunity Win Rate'
+					value={salesReportData.metrics.winRate}
+					icon={FiTarget}
+					colorClass='bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400'
+				/>
+				<StatCard
+					title='Average Deal Size'
+					value={salesReportData.metrics.avgDealSize}
+					icon={FiAward}
+					colorClass='bg-purple-50 text-purple-600 dark:bg-purple-950/60 dark:text-purple-400'
+				/>
+				<StatCard
+					title='Sales Cycle (Days)'
+					value={salesReportData.metrics.avgCycleDays}
+					icon={FiTrendingUp}
+					colorClass='bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400'
+				/>
+			</div>
 
-            <div className='grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8'>
-                <ConversionFunnel funnelData={salesReportData.funnel} />
-                <SourceBreakdown sources={salesReportData.sources} />
-            </div>
+			<div className='grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8'>
+				<ConversionFunnel funnelData={salesReportData.funnel} />
+				<SourceBreakdown sources={salesReportData.sources} />
+			</div>
 
-            <RepPerformanceTable teamData={salesReportData.team} />
-        </>
-    )
+			<RepPerformanceTable teamData={salesReportData.team} />
+		</>
+	)
 }
 
 export default SalesReportView

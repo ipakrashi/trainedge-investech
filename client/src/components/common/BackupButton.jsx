@@ -24,19 +24,19 @@ const BackupButton = () => {
 		}
 	}
 
-return (
-        <button
-            onClick={handleBackup}
-            disabled={isBackingUp}
-            className='flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-600 hover:text-blue-600 hover:bg-gray-50 rounded-lg disabled:opacity-50 transition-colors whitespace-nowrap'
-        >
-            {isBackingUp ? (
-                <FiLoader className='animate-spin text-lg text-blue-600' />
-            ) : (
-                <FiDatabase className='text-lg' />
-            )}
-            <span>{isBackingUp ? 'Backing up...' : 'Backup DB'}</span>
-        </button>
-    )
+	return (
+		<button
+			onClick={handleBackup}
+			disabled={isBackingUp}
+			className='flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg disabled:opacity-50 transition-colors whitespace-nowrap'
+		>
+			{isBackingUp ? (
+				<FiLoader className='animate-spin text-lg text-blue-600 dark:text-blue-400' />
+			) : (
+				<FiDatabase className='text-lg' />
+			)}
+			<span>{isBackingUp ? 'Backing up...' : 'Backup DB'}</span>
+		</button>
+	)
 }
 export default BackupButton
