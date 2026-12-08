@@ -1,2 +1,50 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+	/* Native browser form controls & scrollbars adapt to active theme */
+	html {
+		color-scheme: light;
+		scrollbar-width: thin;
+		scrollbar-color: #cbd5e1 transparent;
+	}
+
+	html.dark {
+		color-scheme: dark;
+		scrollbar-width: thin;
+		scrollbar-color: #334155 #020617;
+	}
+
+	/* Sleek WebKit (Chrome, Edge, Brave, Safari) Vertical & Horizontal Scrollbars */
+	::-webkit-scrollbar {
+		width: 6px;
+		height: 6px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	::-webkit-scrollbar-thumb {
+		background-color: rgba(148, 163, 184, 0.45);
+		border-radius: 9999px;
+		transition: background-color 0.2s ease;
+	}
+
+	::-webkit-scrollbar-thumb:hover {
+		background-color: rgba(100, 116, 139, 0.75);
+	}
+
+	/* Cool Slate Dark Mode Scrollbars */
+	html.dark ::-webkit-scrollbar-thumb {
+		background-color: rgba(71, 85, 105, 0.6);
+	}
+
+	html.dark ::-webkit-scrollbar-thumb:hover {
+		background-color: rgba(100, 116, 139, 0.9);
+	}
+
+	html.dark ::-webkit-scrollbar-corner {
+		background: transparent;
+	}
+}
